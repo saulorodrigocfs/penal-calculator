@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Penal</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>⚖️ Calculadora Penal</h2>
+
+    <form method="post">
+        <div class="form-group">
+            <label>Pena mínima</label>
+            <input type="number" name="pena_min" required>
+        </div>
+        <div class="form-group">
+            <label>Pena máxima</label>
+            <input type="number" name="pena_max" required>
+        </div>
+        <div class="form-group">
+            <label>Pena aplicada</label>
+            <input type="number" name="pena_aplicada" required>
+        </div>
+        <div class="form-group">
+            <label>Dias-multa mínimo</label>
+            <input type="number" name="dias_min" required>
+        </div>
+        <div class="form-group">
+            <label>Dias-multa máximo</label>
+            <input type="number" name="dias_max" required>
+        </div>
+        
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado is not none %}
+        <div class="resultado">
+            Resultado: {{ resultado }} dias multa
+        </div>
+    {% endif %}
+
+    <div class="footer">
+        Protótipo em Python + Flask
+    </div>
+</div>
+
+</body>
+</html>
